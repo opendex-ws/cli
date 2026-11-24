@@ -21,8 +21,8 @@ export function createSdk(config: CliConfig): OpenDexSdk {
   }
   return createOpenDexSdk({
     environment: config.baseUrl,
-    token: () => config.token ?? "",
-    apiKey: () => config.apiKey ?? "",
+    token: (() => config.token) as never,
+    apiKey: (() => config.apiKey) as never,
     headers: { "X-OpenDEX-Client": "opendex-cli/0.1.0" }
   });
 }
