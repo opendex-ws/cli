@@ -1,0 +1,41 @@
+{
+  "name": "@opendex/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "OpenDex CLI, MCP server, and realtime daemon",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "bin": {
+    "opendex": "./dist/opendex.mjs",
+    "opendex-mcp": "./dist/opendex-mcp.mjs",
+    "opendexd": "./dist/opendexd.mjs"
+  },
+  "scripts": {
+    "generate": "node tools/generate-cli.mjs",
+    "check": "node tools/generate-cli.mjs --check",
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/**/*.test.ts",
+    "cli": "tsx src/apps/opendex.ts",
+    "mcp": "tsx src/apps/opendex-mcp.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "commander": "^15.1.0",
+    "ws": "^8.23.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "@types/ws": "^8.18.2",
+    "tsup": "^8.5.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "yaml": "^2.9.1"
+  }
+}
