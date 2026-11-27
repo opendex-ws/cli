@@ -1,4 +1,5 @@
 import test from "node:test";
+import { catalog } from "../src/core/catalog.ts";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
@@ -28,10 +29,10 @@ test("commands --json reports the full catalog", () => {
   const result = run(["commands", "--json"]);
   assert.equal(result.status, 0, result.stderr);
   const payload = JSON.parse(result.stdout) as { counts: { commands: number; topics: number; events: number }; commands: unknown[] };
-  assert.equal(payload.counts.commands, 236);
-  assert.equal(payload.counts.topics, 90);
-  assert.equal(payload.counts.events, 64);
-  assert.equal(payload.commands.length, 236);
+  assert.equal(payload.counts.commands, catalog.commands.length);
+  assert.equal(payload.counts.topics, catalog.topics.length);
+  assert.equal(payload.counts.events, catalog.events.length);
+  assert.equal(payload.commands.length, catalog.commands.length);
 });
 
 test("api command dry-run prints the request without a network call", () => {
