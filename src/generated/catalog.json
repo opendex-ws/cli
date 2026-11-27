@@ -8,10 +8,10 @@
     "rules": "sdk-gen/ir/live-rules.json"
   },
   "hashes": {
-    "openapi": "sha256:ca644be20bf4cae9ef5a6a6e5f3e07070f980e71bae211505584ee6e2d6a6059",
-    "restOperations": "sha256:93990d2b56da4857f23c49b36db9d961b2b3dbcee0e6ea4f969d2d7d78cb3e51",
-    "realtimeTypes": "sha256:dc54b49733ceecf4fb7b47438a7b354ce8fabc683a773d9aa0ea30f8df809c9c",
-    "wsLinks": "sha256:43e91a8dca57f3f2918e54b90a7ef8d23a1a2238353a6497985d15ba38b03af6",
+    "openapi": "sha256:0c00663ec748ce5dc55752865dd465ee7d211e60cea33dfad240c823ae7cb43b",
+    "restOperations": "sha256:206af2ce52447b7ee7827ae65a39a8041c3026199df4dcbec51abdf530176bba",
+    "realtimeTypes": "sha256:504b3f242a337069d346db4a22bfb1b5bca3d7d090ae9299f056b22d662a530d",
+    "wsLinks": "sha256:4e73c83653ad58790302b06b34d94979c86c6c8ad63403a1e4acb1b77885a056",
     "rules": "sha256:8cd5a9c38aa6b56b8f9e860a9a74fc490d0ae04c9a4f071cf9e193ce852432d6"
   },
   "groups": [
@@ -5444,6 +5444,14 @@
           "description": "minAmount"
         },
         {
+          "name": "maxAmount",
+          "flag": "--max-amount",
+          "in": "query",
+          "type": "string",
+          "required": false,
+          "description": "maxAmount"
+        },
+        {
           "name": "wallet",
           "flag": "--wallet",
           "in": "query",
@@ -5546,6 +5554,14 @@
           "type": "string",
           "required": false,
           "description": "to"
+        },
+        {
+          "name": "hideBots",
+          "flag": "--hide-bots",
+          "in": "query",
+          "type": "boolean",
+          "required": false,
+          "description": "hideBots"
         }
       ],
       "headerParams": [],
@@ -5597,6 +5613,14 @@
           "type": "string",
           "required": false,
           "description": "to"
+        },
+        {
+          "name": "hideBots",
+          "flag": "--hide-bots",
+          "in": "query",
+          "type": "boolean",
+          "required": false,
+          "description": "hideBots"
         }
       ],
       "headerParams": [],
@@ -5660,6 +5684,14 @@
           ],
           "required": false,
           "description": "minLabel"
+        },
+        {
+          "name": "hideBots",
+          "flag": "--hide-bots",
+          "in": "query",
+          "type": "boolean",
+          "required": false,
+          "description": "hideBots"
         }
       ],
       "headerParams": [],
@@ -5667,6 +5699,124 @@
       "response": {
         "schema": {
           "$ref": "#/$defs/RingsLinksResponse"
+        },
+        "contentTypes": [
+          "application/json"
+        ],
+        "binary": false,
+        "statusCodes": [
+          200
+        ]
+      },
+      "pagination": null,
+      "topics": [],
+      "events": [],
+      "watchPlanId": null
+    },
+    {
+      "id": "rings.overview",
+      "group": "rings",
+      "name": "overview",
+      "aliases": [],
+      "operationId": "rings_overview",
+      "method": "GET",
+      "path": "/v2/rings/overview",
+      "summary": "Get a combined privacy-ring view",
+      "description": "",
+      "auth": "none",
+      "risk": "read",
+      "idempotency": null,
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "range",
+          "flag": "--range",
+          "in": "query",
+          "type": "string",
+          "required": false,
+          "description": "range"
+        },
+        {
+          "name": "from",
+          "flag": "--from",
+          "in": "query",
+          "type": "string",
+          "required": false,
+          "description": "from"
+        },
+        {
+          "name": "to",
+          "flag": "--to",
+          "in": "query",
+          "type": "string",
+          "required": false,
+          "description": "to"
+        },
+        {
+          "name": "hideBots",
+          "flag": "--hide-bots",
+          "in": "query",
+          "type": "boolean",
+          "required": false,
+          "description": "hideBots"
+        },
+        {
+          "name": "kind",
+          "flag": "--kind",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "deposit",
+            "withdrawal",
+            "transfer"
+          ],
+          "required": false,
+          "description": "kind"
+        },
+        {
+          "name": "asset",
+          "flag": "--asset",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "all",
+            "sol",
+            "usdc",
+            "other"
+          ],
+          "required": false,
+          "description": "asset"
+        },
+        {
+          "name": "wallet",
+          "flag": "--wallet",
+          "in": "query",
+          "type": "string",
+          "required": false,
+          "description": "Wallet address"
+        },
+        {
+          "name": "minAmount",
+          "flag": "--min-amount",
+          "in": "query",
+          "type": "string",
+          "required": false,
+          "description": "minAmount"
+        },
+        {
+          "name": "maxAmount",
+          "flag": "--max-amount",
+          "in": "query",
+          "type": "string",
+          "required": false,
+          "description": "maxAmount"
+        }
+      ],
+      "headerParams": [],
+      "body": null,
+      "response": {
+        "schema": {
+          "$ref": "#/$defs/RingsOverviewResponse"
         },
         "contentTypes": [
           "application/json"
@@ -5720,6 +5870,14 @@
           "format": "int64",
           "required": false,
           "description": "limit"
+        },
+        {
+          "name": "hideBots",
+          "flag": "--hide-bots",
+          "in": "query",
+          "type": "boolean",
+          "required": false,
+          "description": "hideBots"
         }
       ],
       "headerParams": [],
@@ -5780,6 +5938,14 @@
           "format": "int64",
           "required": false,
           "description": "limit"
+        },
+        {
+          "name": "hideBots",
+          "flag": "--hide-bots",
+          "in": "query",
+          "type": "boolean",
+          "required": false,
+          "description": "hideBots"
         }
       ],
       "headerParams": [],
@@ -5914,6 +6080,14 @@
           ],
           "required": false,
           "description": "asset"
+        },
+        {
+          "name": "hideBots",
+          "flag": "--hide-bots",
+          "in": "query",
+          "type": "boolean",
+          "required": false,
+          "description": "hideBots"
         }
       ],
       "headerParams": [],
@@ -10216,13 +10390,7 @@
           200
         ]
       },
-      "pagination": {
-        "cursorParam": "cursor",
-        "cursorIn": "query",
-        "nextCursorPath": "$.nextCursor",
-        "prevCursorPath": "$.prevCursor",
-        "resultsPath": "$.items"
-      },
+      "pagination": null,
       "topics": [
         "trader_token_pnl"
       ],
@@ -18453,6 +18621,16 @@
               }
             ]
           },
+          "maxAmount": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "minAmount": {
             "anyOf": [
               {
@@ -23719,7 +23897,7 @@
     },
     {
       "name": "SCANNER_TOKENS",
-      "dataSchemaRef": "ScannerListResponse"
+      "dataSchemaRef": "ScannerTokensSnapshot"
     },
     {
       "name": "SCANNER_UPDATE",
@@ -24792,6 +24970,7 @@
             "asset": "asset",
             "hideBots": "hideBots",
             "kind": "kind",
+            "maxAmount": "maxAmount",
             "minAmount": "minAmount",
             "wallet": "wallet"
           },

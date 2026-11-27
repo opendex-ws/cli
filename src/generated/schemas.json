@@ -18000,6 +18000,10 @@
             }
           ]
         },
+        "relayer": {
+          "type": "string",
+          "description": "Wallet that paid the transaction fee when it is not the owner (a relayer). Absent when the owner paid."
+        },
         "slot": {
           "type": "integer",
           "format": "int64"
@@ -18227,7 +18231,243 @@
         }
       }
     },
-    "ReceiversBody": {
+    "RingsOverviewResponse": {
+      "type": "object",
+      "required": [
+        "asOf",
+        "from",
+        "to",
+        "range",
+        "hideBots",
+        "summary",
+        "flows",
+        "series",
+        "hours",
+        "sizesSol",
+        "sizesUsdc",
+        "funnel",
+        "receivers",
+        "senders",
+        "links",
+        "feed",
+        "privacy"
+      ],
+      "properties": {
+        "asOf": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "feed": {
+          "$ref": "#/$defs/RingsFeedResponse"
+        },
+        "flows": {
+          "$ref": "#/$defs/RingsFlows"
+        },
+        "from": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "funnel": {
+          "$ref": "#/$defs/RingsFunnelResponse"
+        },
+        "hideBots": {
+          "type": "boolean"
+        },
+        "hours": {
+          "$ref": "#/$defs/RingsHoursResponse"
+        },
+        "links": {
+          "$ref": "#/$defs/RingsLinksResponse"
+        },
+        "privacy": {
+          "$ref": "#/$defs/RingsPrivacy"
+        },
+        "range": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "receivers": {
+          "$ref": "#/$defs/RingsReceiversResponse"
+        },
+        "senders": {
+          "$ref": "#/$defs/RingsSendersResponse"
+        },
+        "series": {
+          "$ref": "#/$defs/RingsSeriesResponse"
+        },
+        "sizesSol": {
+          "$ref": "#/$defs/RingsSizesResponse"
+        },
+        "sizesUsdc": {
+          "$ref": "#/$defs/RingsSizesResponse"
+        },
+        "summary": {
+          "$ref": "#/$defs/RingsSummaryResponse"
+        },
+        "to": {
+          "type": "integer",
+          "format": "int64"
+        }
+      }
+    },
+    "RingsFlows": {
+      "type": "object",
+      "required": [
+        "solIn",
+        "solOut",
+        "usdcIn",
+        "usdcOut"
+      ],
+      "properties": {
+        "solIn": {
+          "type": "string"
+        },
+        "solOut": {
+          "type": "string"
+        },
+        "usdcIn": {
+          "type": "string"
+        },
+        "usdcOut": {
+          "type": "string"
+        }
+      }
+    },
+    "RingsPrivacy": {
+      "type": "object",
+      "description": "How much of the period's activity is traceable from public chain data.",
+      "required": [
+        "withdrawals",
+        "withdrawalsSameWallet",
+        "withdrawalsLinked",
+        "withdrawalsTraceable",
+        "medianRoundTripSeconds",
+        "transfers",
+        "transfersVisible",
+        "transfersToSelf",
+        "userTxs",
+        "relayedTxs",
+        "relayers",
+        "relayedWallets",
+        "feesSol",
+        "depositedUsd",
+        "withdrawnUsd",
+        "topRelayers"
+      ],
+      "properties": {
+        "depositedUsd": {
+          "type": "string"
+        },
+        "feesSol": {
+          "type": "string"
+        },
+        "medianRoundTripSeconds": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "format": "int64",
+              "description": "Median seconds from a wallet's last deposit to its same-wallet withdrawal."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "relayedTxs": {
+          "type": "integer",
+          "format": "int64",
+          "description": "User transactions whose fee another wallet paid."
+        },
+        "relayedWallets": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "relayers": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "topRelayers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RingsRelayerRow"
+          }
+        },
+        "transfers": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "transfersToSelf": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "transfersVisible": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Private transfers whose receiver is a visible wallet."
+        },
+        "userTxs": {
+          "type": "integer",
+          "format": "int64",
+          "description": "User transactions (deposits, private transfers, sign-ups)."
+        },
+        "withdrawals": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "withdrawalsLinked": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Withdrawals matched to a deposit by amount and timing (likely links)."
+        },
+        "withdrawalsSameWallet": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Withdrawals to a wallet that deposited the same token earlier."
+        },
+        "withdrawalsTraceable": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Withdrawals in either group."
+        },
+        "withdrawnUsd": {
+          "type": "string"
+        }
+      }
+    },
+    "RingsRelayerRow": {
+      "type": "object",
+      "required": [
+        "wallet",
+        "wallets",
+        "txs",
+        "lastTime"
+      ],
+      "properties": {
+        "lastTime": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "txs": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "wallet": {
+          "type": "string"
+        },
+        "wallets": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Distinct owner wallets whose transactions this wallet paid for."
+        }
+      }
+    },
+    "RingsReceiversResponse": {
       "type": "object",
       "required": [
         "rows"
@@ -18262,7 +18502,7 @@
         }
       }
     },
-    "SendersBody": {
+    "RingsSendersResponse": {
       "type": "object",
       "required": [
         "rows"
@@ -18465,12 +18705,43 @@
         }
       }
     },
+    "ReceiversBody": {
+      "type": "object",
+      "required": [
+        "rows"
+      ],
+      "properties": {
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RingsReceiverRow"
+          }
+        }
+      }
+    },
+    "SendersBody": {
+      "type": "object",
+      "required": [
+        "rows"
+      ],
+      "properties": {
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RingsSenderRow"
+          }
+        }
+      }
+    },
     "RingsWalletResponse": {
       "type": "object",
       "required": [
         "address",
         "isBot",
         "registeredAt",
+        "firstSeen",
+        "counts",
+        "pool",
         "balances",
         "deposits",
         "withdrawals",
@@ -18488,11 +18759,25 @@
             "$ref": "#/$defs/RingsWalletBalance"
           }
         },
+        "counts": {
+          "$ref": "#/$defs/RingsWalletCounts"
+        },
         "deposits": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/RingFeedRow"
           }
+        },
+        "firstSeen": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "format": "int64"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "isBot": {
           "type": "boolean"
@@ -18514,6 +18799,9 @@
           "items": {
             "$ref": "#/$defs/RingsWalletPaidByRow"
           }
+        },
+        "pool": {
+          "$ref": "#/$defs/RingsWalletPool"
         },
         "registeredAt": {
           "anyOf": [
@@ -18584,6 +18872,38 @@
         }
       }
     },
+    "RingsWalletCounts": {
+      "type": "object",
+      "required": [
+        "deposits",
+        "withdrawals",
+        "transfersSent",
+        "transfersReceived",
+        "walletsPaid"
+      ],
+      "properties": {
+        "deposits": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "transfersReceived": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "transfersSent": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "walletsPaid": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "withdrawals": {
+          "type": "integer",
+          "format": "int64"
+        }
+      }
+    },
     "RingsWalletPaidRow": {
       "type": "object",
       "required": [
@@ -18612,6 +18932,21 @@
           "format": "int64"
         },
         "wallet": {
+          "type": "string"
+        }
+      }
+    },
+    "RingsWalletPool": {
+      "type": "object",
+      "required": [
+        "sol",
+        "usdc"
+      ],
+      "properties": {
+        "sol": {
+          "type": "string"
+        },
+        "usdc": {
           "type": "string"
         }
       }
@@ -30502,6 +30837,16 @@
             }
           ]
         },
+        "maxAmount": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "minAmount": {
           "anyOf": [
             {
@@ -34184,6 +34529,9 @@
               "minAmount": {
                 "type": "string"
               },
+              "maxAmount": {
+                "type": "string"
+              },
               "wallet": {
                 "type": "string"
               },
@@ -34229,6 +34577,9 @@
               },
               "to": {
                 "type": "string"
+              },
+              "hideBots": {
+                "type": "boolean"
               }
             },
             "additionalProperties": false
@@ -34257,6 +34608,9 @@
               },
               "to": {
                 "type": "string"
+              },
+              "hideBots": {
+                "type": "boolean"
               }
             },
             "additionalProperties": false
@@ -34292,6 +34646,9 @@
                   "high",
                   "med"
                 ]
+              },
+              "hideBots": {
+                "type": "boolean"
               }
             },
             "additionalProperties": false
@@ -34306,6 +34663,66 @@
       },
       "output": {
         "$ref": "#/$defs/RingsLinksResponse"
+      }
+    },
+    "rings.overview": {
+      "input": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "object",
+            "properties": {
+              "range": {
+                "type": "string"
+              },
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "hideBots": {
+                "type": "boolean"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "deposit",
+                  "withdrawal",
+                  "transfer"
+                ]
+              },
+              "asset": {
+                "type": "string",
+                "enum": [
+                  "all",
+                  "sol",
+                  "usdc",
+                  "other"
+                ]
+              },
+              "wallet": {
+                "type": "string"
+              },
+              "minAmount": {
+                "type": "string"
+              },
+              "maxAmount": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "headers": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "output": {
+        "$ref": "#/$defs/RingsOverviewResponse"
       }
     },
     "rings.receivers": {
@@ -34323,6 +34740,9 @@
               },
               "limit": {
                 "type": "string"
+              },
+              "hideBots": {
+                "type": "boolean"
               }
             },
             "additionalProperties": false
@@ -34354,6 +34774,9 @@
               },
               "limit": {
                 "type": "string"
+              },
+              "hideBots": {
+                "type": "boolean"
               }
             },
             "additionalProperties": false
@@ -34427,6 +34850,9 @@
                   "sol",
                   "usdc"
                 ]
+              },
+              "hideBots": {
+                "type": "boolean"
               }
             },
             "additionalProperties": false
@@ -41483,6 +41909,16 @@
             },
             {
               "$ref": "#/$defs/RingFeedKind"
+            }
+          ]
+        },
+        "maxAmount": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
             }
           ]
         },

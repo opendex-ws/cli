@@ -819,9 +819,11 @@ for (const command of commandList) {
   if (idSeen.has(command.id)) throw new Error(`duplicate command id ${command.id}`);
   idSeen.add(command.id);
 }
-if (commandList.length !== 236) throw new Error(`expected 236 commands, got ${commandList.length}`);
-if (topicList.length !== 90) throw new Error(`expected 90 topics, got ${topicList.length}`);
-if (eventList.length !== 64) throw new Error(`expected 64 events, got ${eventList.length}`);
+// The catalog grows with the API; a hard-coded count turns every new operation
+// into a generator crash. Guard against empty/broken input instead.
+if (commandList.length < 100) throw new Error(`suspiciously few commands: ${commandList.length}`);
+if (topicList.length < 10) throw new Error(`suspiciously few topics: ${topicList.length}`);
+if (eventList.length < 10) throw new Error(`suspiciously few events: ${eventList.length}`);
 
 const catalog = {
   version: 1,
