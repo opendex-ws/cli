@@ -108,6 +108,7 @@ interface SearchArgs {
 }
 interface DescribeArgs { id: string; }
 interface RunReadArgs { command: string; input?: Record<string, unknown>; }
+interface RunWriteArgs { command: string; input?: Record<string, unknown>; dryRun?: boolean; confirm?: boolean; }
 interface WatchArgs {
   command?: string;
   topic?: string;
@@ -225,11 +226,53 @@ export function createMcpServer(): McpServer {
         const descriptor = commandById(command);
         if (!descriptor) throw new CommandError({ code: "NOT_FOUND", message: `unknown command ${command}` });
         if (descriptor.risk !== "read") {
-          throw new CommandError({ code: "FORBIDDEN", message: `${command} is ${descriptor.risk}; use a curated write tool` });
+          throw new CommandError({ code: "FORBIDDEN", message: `${command} is ${descriptor.risk}; use opendex_run_write` });
         }
         const ctx = await makeContext();
         const executor = new RestExecutor(ctx.rest);
         const result = await executor.execute(descriptor, (input ?? {}) as CommandInput);
+        return textResult(result.data, result.meta);
+      } catch (error) {
+        return errorResult(error);
+      }
+    }
+  );
+
+  const runWriteSchema = object({
+    command: string("Command id such as bots.create"),
+    input: { type: "object", description: "Grouped command input: {path, query, headers, body}", additionalProperties: true },
+    dryRun: boolean("Build the request without sending it (default true)"),
+    confirm: boolean("Required, together with dryRun=false, to execute the write")
+  }, ["command"]);
+
+  server.registerTool(
+    "opendex_run_write",
+    {
+      title: "Run any write OpenDex command",
+      description:
+        "Execute any catalog command whose risk is not read. Dry-run by default; set dryRun=false and confirm=true to send. Covers every write endpoint, including ones added after this build.",
+      inputSchema: mcpSchema<RunWriteArgs>(runWriteSchema),
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: false,
+        openWorldHint: true
+      }
+    },
+    async ({ command, input, dryRun, confirm }) => {
+      try {
+        const descriptor = commandById(command);
+        if (!descriptor) throw new CommandError({ code: "NOT_FOUND", message: `unknown command ${command}` });
+        if (descriptor.risk === "read") {
+          throw new CommandError({ code: "FORBIDDEN", message: `${command} is read-only; use opendex_run_read` });
+        }
+        const live = dryRun === false;
+        if (live && confirm !== true) {
+          throw new CommandError({ code: "CONFIRMATION_REQUIRED", message: "Set confirm=true to execute a live write" });
+        }
+        const ctx = await makeContext();
+        const executor = new RestExecutor(ctx.rest);
+        const result = await executor.execute(descriptor, (input ?? {}) as CommandInput, { dryRun: !live });
         return textResult(result.data, result.meta);
       } catch (error) {
         return errorResult(error);

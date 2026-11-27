@@ -64,10 +64,13 @@ test("curated tools only wrap non-read commands", () => {
 });
 
 test("generic tools still cover the whole catalog", () => {
-  // opendex_run_read executes any catalog command whose risk is read.
+  // opendex_run_read executes any read command, opendex_run_write any write one,
+  // so a new endpoint is callable without touching this server.
   const readCommands = catalog.commands.filter((command) => command.risk === "read");
+  const writeCommands = catalog.commands.filter((command) => command.risk !== "read");
   assert.ok(readCommands.length > 100, `only ${readCommands.length} read commands in the catalog`);
-  for (const name of ["opendex_search", "opendex_describe", "opendex_run_read"]) {
+  assert.ok(writeCommands.length > 0, "no write commands in the catalog");
+  for (const name of ["opendex_search", "opendex_describe", "opendex_run_read", "opendex_run_write"]) {
     assert.ok(registeredTools.includes(name), `${name} is no longer registered`);
   }
 });
