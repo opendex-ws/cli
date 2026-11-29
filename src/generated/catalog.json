@@ -8,10 +8,10 @@
     "rules": "sdk-gen/ir/live-rules.json"
   },
   "hashes": {
-    "openapi": "sha256:0c00663ec748ce5dc55752865dd465ee7d211e60cea33dfad240c823ae7cb43b",
+    "openapi": "sha256:84e193007c648077049f6a85de0bcbadbb4b683ab8e6b9a4de60e9587cef510e",
     "restOperations": "sha256:206af2ce52447b7ee7827ae65a39a8041c3026199df4dcbec51abdf530176bba",
-    "realtimeTypes": "sha256:504b3f242a337069d346db4a22bfb1b5bca3d7d090ae9299f056b22d662a530d",
-    "wsLinks": "sha256:4e73c83653ad58790302b06b34d94979c86c6c8ad63403a1e4acb1b77885a056",
+    "realtimeTypes": "sha256:a114c80846f965442905715b59ac59631e1f630b864071c95178409375db745d",
+    "wsLinks": "sha256:cbc9521b18178e884a1e9ea7279498c447eb53302f264b1b64d4af6225e6d27b",
     "rules": "sha256:8cd5a9c38aa6b56b8f9e860a9a74fc490d0ae04c9a4f071cf9e193ce852432d6"
   },
   "groups": [
@@ -10390,7 +10390,13 @@
           200
         ]
       },
-      "pagination": null,
+      "pagination": {
+        "cursorParam": "cursor",
+        "cursorIn": "query",
+        "nextCursorPath": "$.nextCursor",
+        "prevCursorPath": "$.prevCursor",
+        "resultsPath": "$.items"
+      },
       "topics": [
         "trader_token_pnl"
       ],
@@ -23897,7 +23903,7 @@
     },
     {
       "name": "SCANNER_TOKENS",
-      "dataSchemaRef": "ScannerTokensSnapshot"
+      "dataSchemaRef": "ScannerListResponse"
     },
     {
       "name": "SCANNER_UPDATE",
