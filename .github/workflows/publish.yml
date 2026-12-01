@@ -49,6 +49,5 @@ jobs:
           echo "::error::@opendex-ws/sdk was not published in time"
           exit 1
       - run: npm run build
-      - run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # Trusted publishing: no token, npm verifies this workflow's OIDC identity.
+      - run: npm publish --access public --provenance
