@@ -34,13 +34,19 @@ jobs:
           JS
       - run: npm ci
       # sdk-ts publishes from the same tag; give the registry a moment to serve it.
+      # sdk-ts publishes from the same tag. Wait up to five minutes for the
+      # registry to serve it instead of failing on a race.
       - name: install the published SDK
         run: |
-          for attempt in 1 2 3 4 5; do
-            if npm install --no-save @opendex-ws/sdk@^1.0.0; then exit 0; fi
-            echo "attempt ${attempt} failed, retrying in 20s"
+          for attempt in $(seq 1 15); do
+            if npm view @opendex-ws/sdk version >/dev/null 2>&1 \
+               && npm install --no-save @opendex-ws/sdk@^1.0.0; then
+              exit 0
+            fi
+            echo "attempt ${attempt}/15: @opendex-ws/sdk not available yet"
             sleep 20
           done
+          echo "::error::@opendex-ws/sdk was not published in time"
           exit 1
       - run: npm run build
       - run: npm publish --access public
