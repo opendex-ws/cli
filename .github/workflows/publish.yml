@@ -49,5 +49,22 @@ jobs:
           echo "::error::@opendex-ws/sdk was not published in time"
           exit 1
       - run: npm run build
-      # Trusted publishing: no token, npm verifies this workflow's OIDC identity.
-      - run: npm publish --access public --provenance
+      # Trusted publishing: npm verifies this workflow's OIDC identity, no token.
+      # npm can report 404 after accepting a staged publish, so confirm against
+      # the registry before failing, and skip an already-published version.
+      - name: publish
+        run: |
+          set -euo pipefail
+          name="$(npm pkg get name | tr -d '\"')"
+          version="$(npm pkg get version | tr -d '\"')"
+          if npm view "$name@$version" version >/dev/null 2>&1; then
+            echo "$name@$version is already published"
+            exit 0
+          fi
+          if ! npm publish --access public --provenance; then
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "$name@$version published (npm reported an error; registry confirms)"
+              exit 0
+            fi
+            exit 1
+          fi
