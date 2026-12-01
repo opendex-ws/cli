@@ -1,0 +1,48 @@
+name: publish
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      # The monorepo imports the SDK by relative path; here it comes from npm.
+      - name: point the CLI at the published SDK
+        run: |
+          node - <<'JS'
+          const fs = require("node:fs");
+          const path = "src/adapters/sdk/sdk-client.ts";
+          const source = fs.readFileSync(path, "utf8");
+          const rewritten = source.replace(
+            '"../../../../sdks/typescript/index.ts"',
+            '"@opendex/sdk"'
+          );
+          if (rewritten === source) throw new Error("SDK import not found; update the rewrite");
+          fs.writeFileSync(path, rewritten);
+          JS
+      - run: npm ci
+      # sdk-ts publishes from the same tag; give the registry a moment to serve it.
+      - name: install the published SDK
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if npm install --no-save @opendex/sdk@^1.0.0; then exit 0; fi
+            echo "attempt ${attempt} failed, retrying in 20s"
+            sleep 20
+          done
+          exit 1
+      - run: npm run build
+      - run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

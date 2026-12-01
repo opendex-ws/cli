@@ -1,102 +1,64 @@
-# OpenDex CLI + MCP + daemon
+# OpenDEX CLI, MCP server, and daemon
 
-This is the generated product surface for the OpenDex API. It uses the frozen
-TypeScript SDK in `../sdks/typescript` for REST and realtime; it does not
-reimplement either client.
+`@opendex/cli` is the command-line surface for the OpenDEX API. It ships the
+`opendex` command, the `opendex-mcp` MCP server, and the `opendexd` realtime
+daemon.
 
-## Quick start
+The command catalog is generated from the OpenDEX OpenAPI + AsyncAPI documents,
+so every REST operation and realtime topic is reachable without waiting for a
+new CLI release.
 
-```bash
-cd cli
-npm install
-npm run generate
-npm run typecheck
-npm test
-
-export OPENDEX_BASE_URL=http://127.0.0.1:4317
-export OPENDEX_WS_URL=ws://127.0.0.1:4318
-export OPENDEX_TOKEN=spike-token
-
-npx tsx src/apps/opendex.ts api scanner tokens --body '{"view":"new"}' --output json
-npx tsx src/apps/opendex.ts api scanner tokens --body '{"view":"new"}' --watch --watch-count 2 --duration 5s
-npx tsx src/apps/opendex.ts ws topics --auth none --output json
-npx tsx src/apps/opendex.ts daemon start
-npx tsx src/apps/opendex.ts daemon subscribe add scanner_tokens --param view=new --snapshot
-npx tsx src/apps/opendex.ts ws subscribe scanner_tokens --daemon --count 2
-npx tsx src/apps/opendex.ts daemon stop
-```
-
-The mock server is in `mock/server.ts`:
+## Install
 
 ```bash
-MOCK_PORT=4317 MOCK_WS_PORT=4318 npx tsx mock/server.ts
+npm install -g @opendex/cli
 ```
 
-## Surface
-
-- `opendex api <group> <name>`: all 236 REST operations from `sdk-gen/ir/openapi.ir.yml`.
-- `opendex ws topics|describe|subscribe|session|events|state|rules`: all 90 realtime topics.
-- `opendex daemon run|start|stop|status|health|subscribe|state`: persistent UDS daemon.
-- `opendex commands --json`: machine-readable catalog.
-- `opendex schema <id>`: generated JSON Schema.
-- `opendex auth login|status|logout|refresh`: token lifecycle.
-- `opendex config path|show|init`: local config.
-- `opendex-mcp`: bounded MCP server with 15 tools.
-
-## Architecture
-
-```text
-generated catalog (catalog.json + schemas.json)
-        |
-        v
-core/ (CommandDef data, RestExecutor, WatchEngine, ports)
-        |
-        +-- adapters/sdk      -> createOpenDexSdk + RealtimeSession
-        +-- adapters/cli      -> Commander
-        +-- adapters/mcp      -> @modelcontextprotocol/server
-        +-- adapters/daemon   -> Unix socket + NDJSON
-```
-
-No command handler talks to HTTP or WebSocket directly. REST goes through the
-SDK passthrough (`sdk.rest.fetch`) and realtime goes through `RealtimeSession`.
-The CLI and MCP consume the same command descriptors and watch plans.
-
-## Generated inputs
-
-`npm run generate` reads only:
-
-- `../../sdk-gen/ir/openapi.ir.yml`
-- `../../sdk-gen/ir/rest-operations.json`
-- `../../sdk-gen/ir/realtime-types.ir.json`
-- `../../sdk-gen/ir/ws-operation-links.json`
-- `../../sdk-gen/ir/live-rules.json`
-
-It emits `src/generated/catalog.json`, `schemas.json`, and `version.ts`.
-`npm run check` fails if those files are stale.
-
-## MCP tools
-
-`opendex_search`, `opendex_describe`, `opendex_run_read`, `opendex_watch`,
-`opendex_snapshot`, `opendex_state`, `opendex_daemon_status`, `opendex_trade_buy`.
-
-`opendex_run_read` rejects non-read commands. `opendex_watch` is bounded by
-`count` and `timeoutMs`; there is no streaming MCP tool. `opendex_trade_buy`
-defaults to dry-run.
-
-## Known limits in this build
-
-- No service installation (`launchd`/`systemd`) yet.
-- `daemon start` is a detached local process, not a supervisor.
-- Daemon replay is an in-memory ring; daemon subscription specs persist in `state/state.json`, while reducer state is rebuilt from snapshot/live frames after restart.
-- No `--select`/`--jq` projection yet; use `--fields`.
-- Auth login supports pasted tokens and token files; wallet signer login is not wired.
-- MCP uses stdio only.
-
-## Tests
+## CLI
 
 ```bash
-npm test
-npm run typecheck
-npm run check
-npx tsup
+opendex commands --json            # machine-readable catalog
+opendex scanner tokens --help      # any operation, generated args
+opendex scanner tokens --time-frame 1H --json
+opendex watch scanner_tokens --count 5
 ```
+
+Writes are dry-run by default; pass `--yes` to execute.
+
+## MCP
+
+The MCP server exposes the same catalog to any MCP client:
+
+```bash
+opendex-mcp            # stdio transport
+```
+
+Tools:
+
+- `opendex_search`, `opendex_describe` — discover commands and topics
+- `opendex_run_read` — run any read command
+- `opendex_run_write` — run any write command (dry-run by default, `confirm: true` to send)
+- `opendex_watch`, `opendex_snapshot`, `opendex_state`, `opendex_daemon_status`
+- curated wrappers: `opendex_trade_buy`, `opendex_trade_sell`, `opendex_bot_*`, `opendex_referral_withdraw`, `opendex_polymarket_*`
+
+## Daemon
+
+```bash
+opendexd
+```
+
+Maintains realtime subscriptions, applies the standard rule packs, and serves
+bounded `watch`/`snapshot`/`state` calls.
+
+## Configuration
+
+Authentication uses the same flows as the SDKs: an API key, a bearer token, or
+the challenge/sign-in flow (`opendex auth ...`). See
+<https://docs.opendex.ws/docs/tools/cli>.
+
+## Notes
+
+This repository is generated from `drakula-trade/sdk-tools` and mirrored here for
+publishing. Do not open pull requests against it — they will be overwritten.
+
+MIT licensed.
