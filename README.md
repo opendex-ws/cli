@@ -54,7 +54,7 @@ bounded `watch`/`snapshot`/`state` calls.
 
 Authentication uses the same flows as the SDKs: an API key, a bearer token, or
 the challenge/sign-in flow (`opendex auth ...`). See
-<https://docs.opendex.ws/docs/tools/cli>.
+<https://portal.opendex.ws/docs/tools/cli>.
 
 ## Notes
 
