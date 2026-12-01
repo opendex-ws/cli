@@ -1,5 +1,5 @@
 {
-  "name": "@opendex/cli",
+  "name": "@opendex-ws/cli",
   "version": "1.0.0",
   "private": false,
   "type": "module",

@@ -1,6 +1,6 @@
 # OpenDEX CLI, MCP server, and daemon
 
-`@opendex/cli` is the command-line surface for the OpenDEX API. It ships the
+`@opendex-ws/cli` is the command-line surface for the OpenDEX API. It ships the
 `opendex` command, the `opendex-mcp` MCP server, and the `opendexd` realtime
 daemon.
 
@@ -11,7 +11,7 @@ new CLI release.
 ## Install
 
 ```bash
-npm install -g @opendex/cli
+npm install -g @opendex-ws/cli
 ```
 
 ## CLI

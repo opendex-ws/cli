@@ -27,7 +27,7 @@ jobs:
           const source = fs.readFileSync(path, "utf8");
           const rewritten = source.replace(
             '"../../../../sdks/typescript/index.ts"',
-            '"@opendex/sdk"'
+            '"@opendex-ws/sdk"'
           );
           if (rewritten === source) throw new Error("SDK import not found; update the rewrite");
           fs.writeFileSync(path, rewritten);
@@ -37,7 +37,7 @@ jobs:
       - name: install the published SDK
         run: |
           for attempt in 1 2 3 4 5; do
-            if npm install --no-save @opendex/sdk@^1.0.0; then exit 0; fi
+            if npm install --no-save @opendex-ws/sdk@^1.0.0; then exit 0; fi
             echo "attempt ${attempt} failed, retrying in 20s"
             sleep 20
           done
