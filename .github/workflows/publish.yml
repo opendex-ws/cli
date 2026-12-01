@@ -16,7 +16,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          # Trusted publishing needs npm >= 11.5; Node 24 ships npm 11.
+          node-version: 24
           registry-url: https://registry.npmjs.org
       # The monorepo imports the SDK by relative path; here it comes from npm.
       - name: point the CLI at the published SDK
