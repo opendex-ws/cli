@@ -8,7 +8,7 @@
     "rules": "sdk-gen/ir/live-rules.json"
   },
   "hashes": {
-    "openapi": "sha256:84e193007c648077049f6a85de0bcbadbb4b683ab8e6b9a4de60e9587cef510e",
+    "openapi": "sha256:a12712d4f7c9268fcf9193c267410b56c466029db1559ae81f68e19b4a4add6e",
     "restOperations": "sha256:206af2ce52447b7ee7827ae65a39a8041c3026199df4dcbec51abdf530176bba",
     "realtimeTypes": "sha256:a114c80846f965442905715b59ac59631e1f630b864071c95178409375db745d",
     "wsLinks": "sha256:cbc9521b18178e884a1e9ea7279498c447eb53302f264b1b64d4af6225e6d27b",

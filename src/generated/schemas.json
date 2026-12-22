@@ -17389,14 +17389,11 @@
     "ReferrerResponse": {
       "type": "object",
       "description": "Information about the user who referred the authenticated user, including their identifier, optional username, and available wallet addresses.",
-      "required": [
-        "userId",
-        "wallets"
-      ],
       "properties": {
         "userId": {
           "type": "string",
-          "description": "UUID of the referrer."
+          "description": "UUID of the referrer.",
+          "deprecated": true
         },
         "username": {
           "type": [
@@ -17410,7 +17407,8 @@
           "items": {
             "$ref": "#/$defs/ReferrerWallet"
           },
-          "description": "The referrer's wallet addresses that your organization can see."
+          "description": "The referrer's wallet addresses that your organization can see.",
+          "deprecated": true
         }
       },
       "x-docs-long-description": "The username is omitted when the referrer has not set one. The wallets array contains wallet addresses available to the authenticated user's organization and may be empty."
@@ -17451,13 +17449,11 @@
     "ResolvedReferralResponse": {
       "type": "object",
       "description": "The user matched by a referral code, identified by their UUID and, when set, their username.",
-      "required": [
-        "userId"
-      ],
       "properties": {
         "userId": {
           "type": "string",
-          "description": "UUID of the user the code resolves to."
+          "description": "UUID of the user the code resolves to.",
+          "deprecated": true
         },
         "username": {
           "type": [
