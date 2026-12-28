@@ -40275,6 +40275,9 @@
               },
               "performanceScoreMax": {
                 "type": "integer"
+              },
+              "sourceTypes": {
+                "type": "string"
               }
             },
             "additionalProperties": false
@@ -40346,6 +40349,9 @@
               },
               "performanceScoreMax": {
                 "type": "integer"
+              },
+              "sourceTypes": {
+                "type": "string"
               }
             },
             "additionalProperties": false
@@ -40440,6 +40446,9 @@
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 30
+              },
+              "sourceTypes": {
+                "type": "string"
               }
             },
             "additionalProperties": false
@@ -40542,6 +40551,9 @@
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 30
+              },
+              "sourceTypes": {
+                "type": "string"
               }
             },
             "additionalProperties": false
@@ -40616,6 +40628,9 @@
               },
               "performanceScoreMax": {
                 "type": "integer"
+              },
+              "sourceTypes": {
+                "type": "string"
               }
             },
             "additionalProperties": false
@@ -40687,6 +40702,9 @@
               },
               "performanceScoreMax": {
                 "type": "integer"
+              },
+              "sourceTypes": {
+                "type": "string"
               }
             },
             "additionalProperties": false
@@ -40758,6 +40776,9 @@
               },
               "performanceScoreMax": {
                 "type": "integer"
+              },
+              "sourceTypes": {
+                "type": "string"
               }
             },
             "additionalProperties": false
